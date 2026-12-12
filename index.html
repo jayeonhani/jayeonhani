@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자연한의원 | 레이저제모·색소제거레이저토닝·점빼기</title>
+<meta name="description" content="서울 중랑구 면목로 자연한의원. 레이저제모, 색소제거레이저토닝, 점빼기 상담과 시술, 교통사고 진료.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17231F; --moss:#2E5B4C; --mist:#E6EFEB; --paper:#F8FAF9; --gold:#B7852F; --line:#CFDDD6;
+  --serif:"Gowun Batang","Nanum Myeongjo",serif; --sans:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:16px/1.75 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h1,h2,h3{font-family:var(--serif);line-height:1.35;font-weight:700}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:12px}
+.lead{max-width:34em;color:#43524C}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(248,250,249,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:700 20px var(--serif);text-decoration:none;color:var(--moss)}
+nav{display:flex;gap:22px;align-items:center;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--moss);text-decoration:underline}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;background:var(--moss);color:#fff;text-decoration:none;font-weight:500;border:1px solid var(--moss)}
+.btn:hover{background:#244a3e}
+.btn.call{display:inline-flex;align-items:center;gap:8px}
+.btn.call svg{width:18px;height:18px;fill:currentColor}
+.btn.map{display:inline-flex;align-items:center;gap:8px}
+.btn.map svg{width:18px;height:18px;fill:currentColor}
+.btn.naver{background:#03C75A;border-color:#03C75A;color:#fff}
+.btn.naver:hover{background:#02b351}
+.btn.naver .nl{font:900 13px/18px var(--sans);font-style:normal;width:18px;height:18px;border-radius:4px;background:#fff;color:#03C75A;text-align:center}
+.btn.kakao{background:#FEE500;border-color:#FEE500;color:#191919}
+.btn.google{background:#fff;border-color:#dadce0;color:#2b2b2b}
+.btn.google:hover{background:#f6f6f6}
+.btn.kakao:hover{background:#f2da00}
+.btn.line{background:transparent;color:var(--moss)}
+.btn.line:hover{background:var(--mist)}
+@media(max-width:720px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+.hero h1{font-size:clamp(34px,6.4vw,60px);letter-spacing:-.02em}
+.hero h1 span{display:block}
+.hero h1 a{text-decoration:none}
+.hero h1 a:hover{color:var(--moss)}
+.hero h1 small{font:400 15px/1.4 var(--sans);letter-spacing:0;color:#5A6B64;margin-left:12px}
+.hero p.lead{margin:24px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.hours{background:var(--mist);border-radius:14px;padding:26px}
+.hours h3{font-size:19px;margin-bottom:4px}
+#status{font-size:14px;margin-bottom:14px;color:var(--moss);font-weight:500}
+.hours dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px}
+.hours dt{color:#43524C}
+.hours dd{text-align:right}
+.hours .tel{display:block;margin-top:18px;font:700 24px var(--serif);text-decoration:none;color:var(--moss)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* treatments */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:36px}
+.card{border:1px solid var(--line);border-radius:14px;padding:28px;background:#fff}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:#43524C}
+.card ul{list-style:none;padding:0;margin-top:14px;font-size:15px}
+.card li{padding:9px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.card li b{font-weight:500}
+.card li span{color:#5A6B64;text-align:right}
+.main{grid-column:1/-1;background:var(--moss);color:#fff;border:0;display:grid;grid-template-columns:1.1fr 1fr;gap:32px}
+.main p,.main li span{color:#D6E5DE}
+.main h3{font-size:28px}
+.hairbanner{grid-column:1/-1;margin:0}
+.hairbanner img{display:block;width:100%;height:auto;border-radius:10px}
+.main .tag{display:inline-block;background:var(--gold);color:#fff;font-size:13px;padding:2px 10px;border-radius:99px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips i{font-style:normal;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:4px 14px;font-size:14px}
+.main ul{margin-top:0}
+.main li{border-color:rgba(255,255,255,.25)}
+.booster{grid-column:1/-1}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.item{background:var(--mist);border-radius:10px;padding:22px}
+.item h4{font:700 19px/1.4 var(--serif);margin-bottom:6px}
+.item p{font-size:15px}
+.price{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.price b{font:700 20px var(--serif);color:var(--moss);margin-left:4px}
+.vat{margin-top:14px;font-size:14px;color:#5A6B64}
+@media(max-width:760px){.pair{grid-template-columns:1fr}}
+/* price */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 24px}
+.tabs button{font:500 15px var(--sans);padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--moss);border-color:var(--moss);color:#fff}
+.panel[hidden]{display:none}
+.panel h3{font-size:20px;margin:28px 0 12px}
+.panel h3:first-child{margin-top:0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tw table{width:100%;min-width:520px;border-collapse:collapse;font-size:15px}
+.tw th{background:var(--moss);color:#fff;font-weight:500;padding:12px 14px;text-align:right;white-space:nowrap}
+.tw td{padding:11px 14px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left;white-space:normal}
+.tw td.hl{background:var(--mist);font-weight:700;color:var(--moss)}
+.tw td.try{font-weight:700;color:var(--gold)}
+.unit{margin-top:8px;font-size:14px;color:#5A6B64;text-align:right}
+.rules{margin-top:18px;padding-left:20px;font-size:15px;color:#43524C}
+.rules li{margin-bottom:4px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;font-size:15px}
+.formula span{background:var(--mist);border-radius:99px;padding:5px 14px}
+.formula b{color:var(--moss)}
+/* frame */
+.eyebrow{font:500 14px var(--sans);color:var(--gold);letter-spacing:.04em;margin-bottom:6px}
+.reasons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.reason{padding:22px;border-top:3px solid var(--moss);background:#fff;border-radius:0 0 10px 10px}
+.reason b{font:700 18px/1.4 var(--serif);display:block;margin-bottom:6px}
+.reason p{font-size:15px;color:#43524C}
+.centers{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.centers>div{border:1px solid var(--line);border-radius:14px;padding:24px;background:#fff}
+.centers h3{font-size:20px;margin-bottom:10px}
+.centers a{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);text-decoration:none}
+.centers a:hover{color:var(--moss)}
+.centers a::after{content:"→";color:var(--gold)}
+.dd{position:relative;padding:20px 0}
+.dd>a::after{content:" ▾";font-size:12px}
+.menu{display:none;position:absolute;top:100%;left:-12px;min-width:190px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.menu a{display:block;padding:8px 12px;border-radius:6px;white-space:nowrap}
+.menu a:hover{background:var(--mist)}
+.dd:hover .menu,.dd:focus-within .menu{display:block}
+.quick{list-style:none;padding:0;margin-top:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px}
+.quick a{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.quick a:hover{color:var(--moss)}
+.quick a::after{content:"→";color:var(--gold)}
+@media(max-width:900px){.reasons{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+  .dd{display:none}
+  .reasons,.centers,.quick{grid-template-columns:1fr}
+}
+/* 옆면 고정 상담 버튼 */
+.fab{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:8px}
+.fab a{width:78px;padding:11px 4px 9px;border-radius:10px;text-align:center;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.3;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;gap:6px}
+.fab svg{width:30px;height:30px}
+.fab .k{background:#FEE500;color:#2b2200}
+.fab .t{background:#F3E9DC;color:#4a3320}
+.fab .g{background:#fff;color:#2b2b2b;border:1px solid #dadce0}
+.fab .n{background:#3A7D55;color:#fff}
+.fab .n i{font:900 26px/30px var(--sans);font-style:normal}
+@media(max-width:720px){.fab{right:8px;top:auto;bottom:16px;transform:none}.fab a{width:68px;font-size:11.5px;padding:9px 3px 7px}.fab svg{width:26px;height:26px}}
+.note{margin-top:22px;font-size:14px;color:#5A6B64}
+@media(max-width:760px){.grid,.main{grid-template-columns:1fr}}
+
+/* machines */
+.alt{background:var(--mist)}
+.machines{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:36px}
+.photo img{width:100%;height:100%;object-fit:contain;display:block}
+.photo{aspect-ratio:4/3;background:#fff;overflow:hidden;border-radius:10px;display:grid;place-items:center;text-align:center;font-size:14px;color:#43524C;padding:12px;margin-bottom:18px}
+.machines .card h3{font-size:21px}
+.machines .for{margin-top:10px;font-size:15px;color:var(--moss);font-weight:500}
+@media(max-width:760px){.machines{grid-template-columns:1fr}}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.grid3 .card h3{font-size:21px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.parts i{font-style:normal;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 14px;font-size:14px}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+/* accident */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.split ul{list-style:none;padding:0}
+.split li{padding:14px 0;border-bottom:1px solid var(--line)}
+.split li:first-child{border-top:1px solid var(--line)}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+
+/* columns */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+.col{background:#fff;border-radius:12px;padding:22px;border:1px solid var(--line);text-decoration:none;display:block}
+.col:hover{border-color:var(--moss)}
+.col time{font-size:13px;color:#5A6B64}
+.col h3{font-size:18px;margin:6px 0}
+.col p{font-size:14px;color:#43524C}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.visit address{font-style:normal;margin:14px 0 20px}
+@media(max-width:760px){.visit .wrap{grid-template-columns:1fr}}
+footer{background:#1F2A26;color:#B9C5BF;padding:40px 0 96px;font-size:14px;line-height:1.7}
+footer .f-brand{display:flex;align-items:center;gap:10px;margin-bottom:18px;color:#fff;font:700 19px var(--serif)}
+footer .f-brand svg{width:30px;height:30px}
+footer .f-row{display:flex;flex-wrap:wrap;gap:2px 22px;margin-bottom:8px}
+footer .f-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin:18px 0}
+footer .f-links a{color:#fff;font-weight:500;text-decoration:none}
+footer .f-links a:hover{text-decoration:underline}
+footer .f-copy{color:#8A9A92;margin-top:6px}
+.float{position:fixed;right:16px;bottom:16px;z-index:20;display:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+@media(max-width:720px){.float{display:inline-block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* subpages */
+.ph{padding:48px 0 20px}
+.ph h1{font-size:clamp(30px,5vw,44px);margin:4px 0 14px}
+.crumb{font-size:14px;color:#5A6B64;margin-bottom:6px}
+.crumb a{text-decoration:none}
+.hero-img{margin:8px 0 0}
+.hero-img img{display:block;width:100%;height:auto;border-radius:12px}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px;margin-top:22px}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 62px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:15px;width:30px;height:30px;border-radius:50%;background:var(--moss);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.steps span{color:#43524C;font-size:15px}
+.faq{border-top:1px solid var(--line);padding:14px 0}
+.faq:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:500}
+.faq p{margin-top:8px;color:#43524C;font-size:15px}
+.more{display:inline-block;margin-top:14px;font-weight:500;color:var(--moss);text-decoration:underline;text-underline-offset:4px}
+.main .more{color:#fff}
+.cta-band{background:var(--moss);color:#fff;border-radius:14px;padding:32px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+.cta-band h2{margin:0;font-size:24px}
+.cta-band .btn{background:#fff;color:var(--moss);border-color:#fff}
+.mt{margin-top:22px}
+.list{padding-left:20px;margin-top:14px;color:#43524C}
+.list li{margin-bottom:6px}
+.sec-t{margin-top:36px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">자연한의원</a>
+    <nav aria-label="주요 메뉴">
+      <div class="dd"><a href="#care">피부미용센터</a><div class="menu"><a href="toning.html">색소제거레이저토닝</a><a href="hair-removal.html">레이저제모</a><a href="mole.html">점빼기</a><a href="booster.html">스킨부스터</a><a href="#machines">보유 장비</a></div></div>
+      <div class="dd"><a href="#pain">통증치료센터</a><div class="menu"><a href="#pain">침·추나·약침</a><a href="#accident">교통사고</a></div></div>
+      <a href="#price">가격표</a>
+      <a href="#columns">칼럼</a>
+      <a href="#visit">오시는 길</a>
+      <a class="btn" href="#visit">상담·예약</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>
+        <span><a href="hair-removal.html">털은 깔끔하게,</a><small>레이저제모</small></span>
+        <span><a href="toning.html">피부톤은 맑게,</a><small>색소제거레이저토닝</small></span>
+        <span><a href="mole.html">점은 말끔하게.</a><small>점빼기</small></span>
+      </h1>
+      <p class="lead">자연한의원 피부클리닉은 피부와 병변 상태를 먼저 살펴보고, 맞는 시술을 안내해 드립니다. 한의원이라 통증·교통사고 진료도 함께 받으실 수 있습니다.</p>
+      <div class="cta">
+        <a class="btn call" href="tel:024920888"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>전화상담</a>
+        <a class="btn map naver" href="https://naver.me/F6lg8ww2" target="_blank" rel="noopener"><i class="nl">N</i>네이버지도</a>
+        <a class="btn map kakao" href="https://place.map.kakao.com/1992511959" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>카카오맵</a>
+        <a class="btn map google" href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%EC%8B%9C+%EC%A4%91%EB%9E%91%EA%B5%AC+%EB%A9%B4%EB%AA%A9%EB%A1%9C+426" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.800" fill="#fff"/></svg>구글맵</a>
+        <a class="btn line" href="#visit">오시는 길 보기</a>
+      </div>
+    </div>
+    <aside class="hours" aria-label="진료시간">
+      <h3>진료시간</h3>
+      <p id="status"></p>
+      <dl>
+        <dt>평일</dt><dd>10:00 – 20:00</dd>
+        <dt>점심시간</dt><dd>12:30 – 14:00</dd>
+        <dt>토요일</dt><dd>10:00 – 16:00</dd>
+        <dt>일요일</dt><dd>휴진</dd>
+      </dl>
+      <a class="tel" href="tel:024920888">02-492-0888</a>
+    </aside>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <p class="eyebrow">자연한의원 진료 특징</p>
+    <h2>찾아오시는 분들이 편하도록</h2>
+    <div class="reasons">
+      <div class="reason"><b>평일 저녁 8시까지</b><p>퇴근 후에도 들르실 수 있도록 평일 20:00까지 진료합니다.</p></div>
+      <div class="reason"><b>피부와 통증을 한 곳에서</b><p>피부 시술 상담부터 통증·교통사고 진료까지 한곳에서 안내합니다.</p></div>
+      <div class="reason"><b>두 가지 레이저 장비</b><p>듀얼악센토N과 헬리오스785를 시술 목적에 맞게 나누어 사용합니다.</p></div>
+      <div class="reason"><b>가격표 공개</b><p>제모, 토닝, 점빼기 가격을 홈페이지에서 미리 확인하실 수 있습니다.</p></div>
+    </div>
+    <div class="centers">
+      <div>
+        <h3>피부미용센터</h3>
+        <a href="toning.html">색소제거레이저토닝</a>
+        <a href="hair-removal.html">레이저제모</a>
+        <a href="mole.html">점빼기</a>
+        <a href="booster.html">스킨부스터</a>
+      </div>
+      <div>
+        <h3>통증치료센터</h3>
+        <a href="#pain">침 · 추나 · 약침 치료</a>
+        <a href="#accident">교통사고 진료</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="care" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">피부미용센터</p>
+    <h2>피부 시술 안내</h2>
+    <p class="lead">레이저제모, 색소제거레이저토닝, 점빼기에 집중하고 스킨부스터도 함께 합니다. 시술 전에 피부 상태를 확인하고, 필요한 횟수와 간격을 함께 정합니다.</p>
+    <div class="grid">
+      <article class="card main" id="hair">
+        <div>
+          <span class="tag">가장 많이 찾는 시술</span>
+          <h3>레이저제모</h3>
+          <p>모발과 피부 상태에 맞춰 출력을 조절해 진행합니다. 한 번에 끝나지 않고 여러 번 나누어 받는 시술이라, 첫 상담에서 일정부터 안내해 드립니다.</p>
+          <div class="chips"><i>겨드랑이</i><i>팔</i><i>다리</i><i>얼굴·인중</i><i>등·가슴</i><i>브라질리언</i></div>
+        <a class="more" href="hair-removal.html">자세히 보기 →</a>
+        </div>
+        <ul>
+          <li><b>사용 장비</b><span>듀얼악센토N</span></li>
+          <li><b>상담</b><span>부위와 모발 상태 확인</span></li>
+          <li><b>시술 간격</b><span>상담 시 개인별 안내</span></li>
+          <li><b>시술 후</b><span>붉어짐·붓기가 있을 수 있음</span></li>
+        </ul>
+      </article>
+
+      <article class="card" id="toning">
+        <h3>색소제거레이저토닝</h3>
+        <p>칙칙한 피부톤과 색소 고민을 상태에 맞춰 나누어 진행합니다.</p>
+        <a class="more" href="toning.html">자세히 보기 →</a>
+        <ul>
+          <li><b>제네시스토닝</b><span>듀얼악센토N</span></li>
+          <li><b>듀얼토닝</b><span>헬리오스785</span></li>
+          <li><b>색소(기미·흑자·주근깨 등)</b><span>헬리오스785</span></li>
+        </ul>
+      </article>
+
+      <article class="card" id="mole">
+        <h3>점빼기</h3>
+        <p>점과 잡티는 종류에 따라 접근이 다릅니다. 먼저 병변을 확인하고 제거 가능 여부와 방법을 설명해 드립니다.</p>
+        <a class="more" href="mole.html">자세히 보기 →</a>
+        <ul>
+          <li><b>아이스 점빼기</b><span>개당 5,000원 (2mm 이하)</span></li>
+          <li><b>빨간점(혈관종)</b><span>개당 5,000원 (2mm 이하)</span></li>
+          <li><b>상담</b><span>병변 확인 후 방법 안내</span></li>
+          <li><b>시술 후</b><span>부위별 관리 방법 안내</span></li>
+        </ul>
+      </article>
+
+      <article class="card booster" id="booster">
+        <h3>스킨부스터</h3>
+        <p>피부 속 컨디션과 탄력을 관리하는 시술입니다. 두 가지 중 피부 상태에 맞는 것을 상담 후 정합니다.</p>
+        <a class="more" href="booster.html">자세히 보기 →</a>
+        <div class="pair">
+          <div class="item">
+            <h4>라디쥬 PDRN 스킨부스터</h4>
+            <p>연어·철갑상어 유래 PDRN(듀얼 PDRN)과 듀얼 엑소좀을 복합한 구성입니다. 피부 컨디션을 관리하고 탄탄한 피부 결을 만드는 데 쓰는 성분입니다.</p>
+          </div>
+          <div class="item">
+            <h4>NU:GEN 진피재생약침(dECM)</h4>
+            <p>콜라겐 등 피부 구조 성분을 담은 돼지 유래 dECM을 사용합니다. 피부 표면만이 아니라 탄력의 바탕이 되는 진피 구조를 채우는 데 집중합니다.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="note">결과와 필요한 횟수는 사람마다 다릅니다. 시술 가능 여부와 비용은 상담 후 안내해 드립니다.</p>
+  </div>
+</section>
+
+<section id="price" class="alt">
+  <div class="wrap">
+    <h2>가격표</h2>
+    <p class="lead">시술별 가격입니다. 피부 상태에 따라 시술 구성이 달라질 수 있어 상담 후 확정합니다.</p>
+    <div class="tabs" role="tablist" aria-label="가격표 분류">
+      <button role="tab" id="t-hair" aria-selected="true" aria-controls="p-hair">레이저제모</button>
+      <button role="tab" id="t-tone" aria-selected="false" aria-controls="p-tone">색소제거레이저토닝</button>
+      <button role="tab" id="t-boost" aria-selected="false" aria-controls="p-boost">스킨부스터</button>
+      <button role="tab" id="t-mole" aria-selected="false" aria-controls="p-mole">점빼기</button>
+    </div>
+
+    <div class="panel" id="p-hair" role="tabpanel" aria-labelledby="t-hair">
+      <h3>남성 레이저제모</h3>
+      <div class="tw"><table id="tm"></table></div>
+      <h3>여성 레이저제모</h3>
+      <div class="tw"><table id="tf"></table></div>
+            <ul class="rules">
+        <li>모든 시술은 부가세 별도입니다.</li>
+        <li>첫 방문 체험가: 남성은 인중+턱끝, 여성은 인중+턱끝·겨드랑이 각 500원입니다.</li>
+        <li>무제한과 무기한 간의 변경은 불가합니다.</li>
+        <li>원활한 시술을 위해 내원 전에 직접 면도를 해 주세요.</li>
+        <li>시술 후 다음 시술은 28일 이후에 가능합니다.</li>
+      </ul>
+    </div>
+
+    <div class="panel" id="p-tone" role="tabpanel" aria-labelledby="t-tone" hidden>
+      <h3>트리플 토닝 + 진정팩</h3>
+      <div class="formula"><span><b>785nm</b> 피코토닝</span>+<span><b>532nm</b> 토닝</span>+<span><b>1064nm</b> 제네시스토닝</span>= 트리플 토닝</div>
+      <div class="tw"><table>
+        <tr><th>횟수</th><th>1회 체험가</th><th>1회</th><th>5회</th><th>10회</th></tr>
+        <tr><td>가격</td><td class="try">3.9만원</td><td>6만원</td><td>25만원</td><td>45만원</td></tr>
+      </table></div>
+      <p class="unit">체험가는 부가세 포함, 나머지는 부가세 별도</p>
+      <h3>제네시스토닝 (진정팩 포함)</h3>
+      <div class="tw"><table>
+        <tr><th>횟수</th><th>1회</th><th>5회</th><th>10회</th></tr>
+        <tr><td>가격</td><td>4만원</td><td>18만원</td><td>32만원</td></tr>
+      </table></div>
+      <p class="unit">부가세 별도</p>
+    </div>
+
+    <div class="panel" id="p-boost" role="tabpanel" aria-labelledby="t-boost" hidden>
+      <h3>스킨부스터</h3>
+      <div class="tw"><table>
+        <tr><th>시술</th><th>1회</th><th>다회권</th></tr>
+        <tr><td>라디쥬 PDRN 스킨부스터</td><td>25만원</td><td>4회 90만원</td></tr>
+        <tr><td>NU:GEN 진피재생약침(dECM)</td><td>33만원</td><td>3회 90만원</td></tr>
+      </table></div>
+      <p class="unit">부가세 별도</p>
+    </div>
+
+    <div class="panel" id="p-mole" role="tabpanel" aria-labelledby="t-mole" hidden>
+      <h3>점빼기</h3>
+      <div class="tw"><table>
+        <tr><th>시술</th><th>가격</th></tr>
+        <tr><td>아이스 점빼기 (2mm 이하)</td><td>개당 5,000원</td></tr>
+        <tr><td>빨간점(혈관종) (2mm 이하)</td><td>개당 5,000원</td></tr>
+      </table></div>
+      <p class="unit">2mm를 넘는 경우는 상담 후 안내해 드립니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="machines" class="alt">
+  <div class="wrap">
+    <h2>보유 장비</h2>
+    <p class="lead">시술 목적에 따라 두 가지 장비를 나누어 사용합니다.</p>
+    <div class="machines">
+      <article class="card">
+        <div class="photo"><img src="images/dual-accent-n.jpg" alt="듀얼악센토N 장비" loading="lazy"></div>
+        <h3>듀얼악센토N</h3>
+        <p>멜라닌에 흡수가 잘 되는 755nm와 물에 흡수가 잘 되는 1064nm, 두 가지 파장을 쓰는 레이저입니다. 색소, 혈관, 제모, 탄력 고민에 폭넓게 사용합니다.</p>
+        <p class="for">레이저제모, 제네시스토닝</p>
+      </article>
+      <article class="card">
+        <div class="photo"><img src="images/helios785.jpg" alt="헬리오스785 장비" loading="lazy"></div>
+        <h3>헬리오스785</h3>
+        <p>피코초 단위의 785nm 파장과 나노초 단위의 1064nm, 532nm 파장을 함께 갖춘 레이저입니다. 532nm는 표피의 주근깨와 잡티처럼 표면 가까이 있는 색소를, 1064nm는 깊은 색소와 피부 톤을 다룹니다. 색소 상태에 따라 파장을 나누어 진행합니다.</p>
+        <p class="for">듀얼토닝, 색소(기미·흑자·주근깨 등)</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="pain">
+  <div class="wrap">
+    <p class="eyebrow">통증치료센터</p>
+    <h2>척추·관절 통증 치료</h2>
+    <p class="lead">목, 어깨, 허리, 무릎처럼 오래 불편한 부위를 진찰한 뒤 침, 추나, 약침 중 증상에 맞는 치료를 안내합니다.</p>
+    <div class="grid3">
+      <article class="card">
+        <h3>침 치료</h3>
+        <p>통증 부위와 관련된 경혈과 근육에 침을 놓아 뭉친 부위의 긴장을 풀고 통증을 관리합니다.</p>
+      </article>
+      <article class="card">
+        <h3>추나 치료</h3>
+        <p>손으로 척추와 관절, 주변 근육의 균형을 살피고 바로잡는 한방 수기치료입니다.</p>
+      </article>
+      <article class="card">
+        <h3>약침 치료</h3>
+        <p>한약재에서 추출한 약액을 통증 부위나 경혈에 주입하는 치료입니다.</p>
+      </article>
+    </div>
+    <div class="parts"><i>목</i><i>어깨</i><i>허리</i><i>무릎</i><i>손목·발목</i><i>척추</i></div>
+    <p class="note">치료 방법과 횟수는 증상과 진찰 결과에 따라 달라집니다.</p>
+  </div>
+</section>
+
+<section id="accident" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <h2>교통사고 진료</h2>
+      <p class="lead">사고 후 몇 주 지나서 나타나는 통증도 있습니다. 불편한 부위를 확인하고 치료 계획을 세워 드립니다.</p>
+    </div>
+    <ul>
+      <li>목·어깨·허리 통증 상담</li>
+      <li>자동차보험 접수 방법 안내</li>
+      <li>치료 기간과 횟수 상담</li>
+    </ul>
+  </div>
+</section>
+
+<section id="columns" class="alt">
+  <div class="wrap">
+    <h2>피부 칼럼</h2>
+    <p class="lead">시술 전에 궁금한 점을 글로 정리해 올립니다.</p>
+    <div class="cols" id="colList"></div>
+  </div>
+</section>
+
+<section id="info" class="alt" style="padding:56px 0">
+  <div class="wrap">
+    <h2>진료 전 자주 찾는 정보</h2>
+    <ul class="quick">
+      <li><a href="hair-removal.html">남성·여성 레이저제모 가격</a></li>
+      <li><a href="#price">색소제거레이저토닝 가격</a></li>
+      <li><a href="#price">점빼기 가격</a></li>
+      <li><a href="#accident">교통사고 진료 안내</a></li>
+      <li><a href="#machines">보유 레이저 장비</a></li>
+      <li><a href="#columns">피부 칼럼</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="visit" class="visit">
+  <div class="wrap">
+    <div>
+      <h2>상담·예약</h2>
+      <p class="lead">진료 문의는 전화로, 위치는 지도 앱에서 확인하실 수 있습니다.</p>
+      <address>서울시 중랑구 면목로 426<br>부광빌딩 1층</address>
+      <div class="cta">
+        <a class="btn map kakao" href="https://place.map.kakao.com/1992511959" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>카카오맵</a>
+        <a class="btn map google" href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%EC%8B%9C+%EC%A4%91%EB%9E%91%EA%B5%AC+%EB%A9%B4%EB%AA%A9%EB%A1%9C+426" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.800" fill="#fff"/></svg>구글맵</a>
+        <a class="btn map naver" href="https://naver.me/F6lg8ww2" target="_blank" rel="noopener"><i class="nl">N</i>네이버지도</a>
+        <a class="btn line" href="tel:024920888">02-492-0888</a>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:10px">진료시간</h3>
+      <p>평일 10:00 – 20:00 (점심 12:30 – 14:00)<br>토요일 10:00 – 16:00 (점심시간 없음)<br>일요일 휴진</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 4C13 4 5 11 5 21c0 2 .5 3.800 1.300 5.200C8 20 13 15 20 12c-5 4-9 9-10.500 16.300C11 29 12.500 29 14 29c9 0 13-9 13-25z" fill="#C28F3A"/></svg>자연한의원</div>
+    <p class="f-row"><span>상호 자연한의원</span><span>대표자 장현준</span><span>사업자등록번호 106-22-93473</span></p>
+    <p class="f-row"><span>주소 서울시 중랑구 면목로 426 부광빌딩 1층</span><span>전화 02-492-0888</span></p>
+    <nav class="f-links" aria-label="푸터 링크">
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+      <a href="https://blog.naver.com/jayeonhani" target="_blank" rel="noopener">블로그</a>
+      <!-- 인스타그램 주소가 생기면 아래 형식으로 추가하세요: <a href="주소">이름</a> -->
+      <a href="https://naver.me/F6lg8ww2" target="_blank" rel="noopener">네이버 지도</a>
+      <a href="https://place.map.kakao.com/1992511959" target="_blank" rel="noopener">카카오맵</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%EC%8B%9C+%EC%A4%91%EB%9E%91%EA%B5%AC+%EB%A9%B4%EB%AA%A9%EB%A1%9C+426" target="_blank" rel="noopener">구글맵</a>
+    </nav>
+    <p class="f-copy">© 2026 자연한의원. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<aside class="fab" aria-label="상담 바로가기">
+  <a class="t" href="tel:024920888"><svg viewBox="0 0 24 24" fill="#4a3320" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>전화 상담</a>
+  <a class="n" href="https://talk.naver.com/ct/w4iosm?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener"><i>N</i>네이버톡톡</a>
+  <a class="k" href="https://pf.kakao.com/_HSkCxj/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#2b2200" aria-hidden="true"><path d="M12 3C6.5 3 2 6.600 2 11c0 2.800 1.800 5.300 4.600 6.700L5.600 21.500c-.1.400.3.600.6.400l4.600-3c.4.100.8.100 1.200.1 5.500 0 10-3.600 10-8S17.500 3 12 3z"/></svg>카카오톡<br>상담</a>
+</aside>
+
+<script>
+// 칼럼: 새 글은 아래 목록에 한 줄씩 추가하세요.
+var columns = [
+  {date:"2026-12-12", title:"레이저제모, 시술 전에 알아둘 것", text:"면도와 털 뽑지 않기, 상담 때 알려야 할 내용을 정리했습니다.", url:"column-hair-removal.html"},
+  {date:"2026-12-12", title:"색소제거레이저토닝은 몇 번 받아야 할까", text:"횟수에 영향을 주는 요인과 계획 방법, 기미 관리를 정리했습니다.", url:"column-toning-sessions.html"},
+  {date:"2026-12-12", title:"점빼기 후 관리방법", text:"딱지, 세안, 자외선 차단과 연락이 필요한 경우를 정리했습니다.", url:"column-mole-aftercare.html"}
+];
+document.getElementById("colList").innerHTML = columns.map(function(c){
+  return '<a class="col" href="'+c.url+'"><time>'+c.date+'</time><h3>'+c.title+'</h3><p>'+c.text+'</p></a>';
+}).join("");
+
+// 가격표
+var hairHead=["시술 부위","1회","5회","1년 무제한 / 10회 무기한","2년 무제한 / 20회 무기한"];
+var hairM=[["인중 + 턱끝",3,12,20,32],["하관 전체 (앞목 포함)",5,20,35,56],["얼굴 전체 (앞목 포함)",6,24,45,72],["손등",1.5,6,12,18],["발등",1.5,6,12,18],["겨드랑이",1.5,6,10,15],["팔 전체 (어깨~손등)",8.5,36,60,90],["다리 전체 (허벅지~발등)",13,54,85,135],["가슴",6.5,25,45,72],["배",6.5,25,45,72],["구레나룻",2.5,10,18,24],["상체 전면",10,40,70,112],["상체 후면",10,40,70,112],["브라질리언 (항문 포함)",8.5,35,60,96]];
+var hairF=[["인중 + 턱끝",1.5,6,10,15],["얼굴 전체 (앞목 포함)",5,18,30,48],["손등",1.5,6,12,18],["발등",1.5,6,12,18],["겨드랑이",1.5,5,8,12],["아래 팔 (팔꿈치~손등)",4,13,20,32],["팔 전체 (어깨~손등)",6,22,35,52],["종아리",5.5,18,30,48],["다리 전체 (허벅지~발등)",8.5,36,60,96],["비키니 라인",5.5,20,35,56]];
+function hairTable(id,rows){
+  var h='<tr>'+hairHead.map(function(t){return '<th>'+t+'</th>';}).join('')+'</tr>';
+  h+=rows.map(function(r){
+    return '<tr>'+r.map(function(v,i){
+      return '<td'+(i===4?' class="hl"':(i===1&&v!=="-"?' class="try"':''))+'>'+(typeof v==="number"?v+'만원':v)+'</td>';
+    }).join('')+'</tr>';
+  }).join('');
+  document.getElementById(id).innerHTML=h;
+}
+hairTable("tm",hairM); hairTable("tf",hairF);
+var tabs=document.querySelectorAll(".tabs button");
+tabs.forEach(function(b){
+  b.addEventListener("click",function(){
+    tabs.forEach(function(x){
+      var on=x===b;
+      x.setAttribute("aria-selected",on);
+      document.getElementById(x.getAttribute("aria-controls")).hidden=!on;
+    });
+  });
+});
+
+// 진료 중 표시 (한국 시간 기준)
+(function(){
+  var now = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
+  var d = now.getDay(), m = now.getHours()*60 + now.getMinutes();
+  var open = false, text;
+  if(d===0){ text = "오늘은 휴진입니다."; }
+  else if(d===6){ open = m>=600 && m<960; text = open ? "지금 진료 중입니다. 16:00까지" : "오늘 진료가 끝났습니다."; }
+  else {
+    open = (m>=600 && m<750) || (m>=840 && m<1200);
+    text = open ? "지금 진료 중입니다." : (m>=750 && m<840 ? "점심시간입니다. 14:00부터 진료합니다." : "지금은 진료시간이 아닙니다.");
+  }
+  document.getElementById("status").textContent = text;
+})();
+</script>
+</body>
+</html>
