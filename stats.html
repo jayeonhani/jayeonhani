@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>자연한의원 방문 통계</title>
+<style>
+  :root { --ink:#1f3329; --green:#3d6b4f; --paper:#f6f7f3; --line:#d8ded5; }
+  body { margin:0; padding:24px 16px; background:var(--paper); color:var(--ink); font-family:'Pretendard','Malgun Gothic',sans-serif; }
+  main { max-width:760px; margin:auto; }
+  h1 { font-size:1.6rem; } h2 { font-size:1.1rem; margin-top:32px; }
+  button, input { font:inherit; padding:8px 14px; border:1px solid var(--line); border-radius:6px; background:#fff; color:inherit; }
+  button[aria-pressed=true], #login button { background:var(--green); color:#fff; }
+  .nums { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-top:2px solid var(--ink); margin-top:16px; }
+  .nums div { padding:14px 4px; border-bottom:1px solid var(--line); }
+  .nums b { display:block; font-size:2rem; color:var(--green); }
+  .wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { padding:8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+</style>
+</head>
+<body>
+<main>
+  <h1>홈페이지 방문 통계</h1>
+  <form id="login">
+    <input id="pw" type="password" placeholder="비밀번호" aria-label="비밀번호" required>
+    <button>통계 보기</button>
+  </form>
+  <p id="msg" role="status"></p>
+  <section id="dash" hidden>
+    <div id="range">
+      <button data-d="7">최근 7일</button>
+      <button data-d="30">최근 30일</button>
+      <button data-d="90">최근 90일</button>
+    </div>
+    <div class="nums" id="main"></div>
+    <p id="first"></p>
+    <h2>QR 유입 (네이버 지도 이동)</h2>
+    <div class="nums" id="qr"></div>
+    <h2>날짜별 상세</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>날짜</th><th>조회수</th><th>방문 세션</th><th>예약·상담 클릭</th><th>QR 이동</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+</main>
+<script>
+  var URL_ = 'https://script.google.com/macros/s/AKfycbyCX3iParmYCeP8t2N13piqfmM2Ij8zsc0mn3tiKOonbK1VkVRt7ajSeI5ApuWdFJBRFA/exec';
+  var $ = function (id) { return document.getElementById(id); };
+  function cards(list) {
+    return list.map(function (c) { return '<div>' + c[0] + '<b>' + c[1] + '</b></div>'; }).join('');
+  }
+  async function load(days) {
+    $('msg').textContent = '불러오는 중입니다.';
+    try {
+      var res = await fetch(URL_, { method: 'POST', body: JSON.stringify({ action: 'stats', password: $('pw').value, days: days }) });
+      var d = await res.json();
+    } catch (e) { $('msg').textContent = '불러오지 못했습니다. 웹앱 URL과 배포 설정을 확인해 주세요.'; return; }
+    if (d.error) { $('msg').textContent = '비밀번호가 맞지 않습니다.'; return; }
+    var sum = function (k) { return d.daily.reduce(function (a, r) { return a + r[k]; }, 0); };
+    $('msg').textContent = ''; $('login').hidden = true; $('dash').hidden = false;
+    document.querySelectorAll('#range button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.d == days); });
+    $('main').innerHTML = cards([['선택 기간 조회수', sum('view')], ['방문 세션', d.sessions], ['예약·상담 클릭', sum('click')], ['누적 조회수', d.total.view]]);
+    $('qr').innerHTML = cards([['선택 기간 QR 이동', sum('qr')], ['누적 QR 이동', d.total.qr]]);
+    $('first').textContent = d.first ? '집계 시작일: ' + d.first : '아직 기록이 없습니다.';
+    $('rows').innerHTML = d.daily.map(function (r) {
+      return '<tr><td>' + [r.day, r.view, r.session, r.click, r.qr].join('</td><td>') + '</td></tr>';
+    }).join('');
+  }
+  $('login').onsubmit = function (e) { e.preventDefault(); load(7); };
+  $('range').onclick = function (e) { if (e.target.dataset.d) load(Number(e.target.dataset.d)); };
+</script>
+</body>
+</html>
