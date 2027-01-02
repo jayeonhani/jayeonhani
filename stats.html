@@ -19,6 +19,9 @@
   table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
   th, td { padding:8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
   th:first-child, td:first-child { text-align:left; }
+  .bar { display:grid; grid-template-columns:minmax(90px,35%) 1fr 3em; gap:8px; align-items:center; padding:6px 0; }
+  .bar i { display:block; height:16px; border-radius:4px; background:var(--green); }
+  .bar b { text-align:right; }
 </style>
 </head>
 <body>
@@ -39,6 +42,7 @@
     <p id="first"></p>
     <h2>QR 유입 (네이버 지도 이동)</h2>
     <div class="nums" id="qr"></div>
+    <div id="detail"></div>
     <h2>날짜별 상세</h2>
     <div class="wrap"><table>
       <thead><tr><th>날짜</th><th>조회수</th><th>방문 세션</th><th>예약·상담 클릭</th><th>QR 이동</th></tr></thead>
@@ -49,6 +53,28 @@
 <script>
   var URL_ = 'https://script.google.com/macros/s/AKfycbyCX3iParmYCeP8t2N13piqfmM2Ij8zsc0mn3tiKOonbK1VkVRt7ajSeI5ApuWdFJBRFA/exec';
   var $ = function (id) { return document.getElementById(id); };
+  var DETAIL = 'https://script.google.com/macros/s/AKfycbzgSVoyhYyAVh-QD9UwYLs4kpWd-nS_nmLpsGOrV8Dj362-lhtEHiysZU0te55C9Rfs/exec'; // 새 Apps Script 웹앱 URL (track.js와 같은 값)
+  var KO = { Seoul:'서울', Busan:'부산', Incheon:'인천', Daegu:'대구', Daejeon:'대전', Gwangju:'광주', Ulsan:'울산', Suwon:'수원', 'Seongnam-si':'성남', 'Goyang-si':'고양', 'Yongin-si':'용인', 'Bucheon-si':'부천', 'Ansan-si':'안산', 'Cheongju-si':'청주', Changwon:'창원', 'Guri-si':'구리', 'Namyangju':'남양주', 'Uijeongbu-si':'의정부', Yeosu:'여수', 'Gyeongsan-si':'경산' };
+  var PAGES = { 'index.html':'홈', 'hair-removal.html':'레이저제모', 'toning.html':'색소제거레이저토닝', 'mole.html':'점빼기', 'booster.html':'스킨부스터', 'devices.html':'보유기기' };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function bars(title, obj, names) {
+    var list = Object.keys(obj || {}).map(function (k) { return [names && names[k] || k, obj[k]]; })
+      .sort(function (a, b) { return b[1] - a[1]; }).slice(0, 10);
+    var max = list.length ? list[0][1] : 1;
+    return '<h2>' + title + '</h2>' + (list.map(function (r) {
+      return '<div class="bar"><span>' + esc(r[0]) + '</span><span><i style="width:' + (r[1] / max * 100) + '%"></i></span><b>' + r[1] + '</b></div>';
+    }).join('') || '<p>아직 기록이 없습니다.</p>');
+  }
+  async function loadDetail(days) {
+    if (!DETAIL) return;
+    $('detail').textContent = '불러오는 중입니다.';
+    try {
+      var d = await (await fetch(DETAIL, { method: 'POST', body: JSON.stringify({ action: 'stats', password: $('pw').value, days: days }) })).json();
+      if (d.error) throw d.error;
+    } catch (e) { $('detail').textContent = '상세 통계를 불러오지 못했습니다.'; return; }
+    $('detail').innerHTML = bars('기기', d.os) + bars('브라우저·앱', d.browser) +
+      bars('지역', d.region, KO) + '<p>인터넷 회선으로 추정한 값이라 휴대폰은 실제와 다를 수 있습니다.</p>' + bars('처음 들어온 페이지', d.page, PAGES);
+  }
   function cards(list) {
     return list.map(function (c) { return '<div>' + c[0] + '<b>' + c[1] + '</b></div>'; }).join('');
   }
@@ -60,6 +86,7 @@
     } catch (e) { $('msg').textContent = '불러오지 못했습니다. 웹앱 URL과 배포 설정을 확인해 주세요.'; return; }
     if (d.error) { $('msg').textContent = '비밀번호가 맞지 않습니다.'; return; }
     var sum = function (k) { return d.daily.reduce(function (a, r) { return a + r[k]; }, 0); };
+    loadDetail(days);
     $('msg').textContent = ''; $('login').hidden = true; $('dash').hidden = false;
     document.querySelectorAll('#range button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.d == days); });
     $('main').innerHTML = cards([['선택 기간 조회수', sum('view')], ['방문 세션', d.sessions], ['예약·상담 클릭', sum('click')], ['누적 조회수', d.total.view]]);
